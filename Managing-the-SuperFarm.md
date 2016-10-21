@@ -3,7 +3,7 @@ Login to the Cloud front-end server:
 
     ssh sfarm@one-access.to.infn.it
 
-(contact the [Cloud administrators](svallero@to.infn.it) for your password). 
+(contact the [Cloud administrators]( svallero@to.infn.it ) for your password). 
 
 #Elastic Virtual Farm model
 
