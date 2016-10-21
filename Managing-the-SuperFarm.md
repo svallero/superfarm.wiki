@@ -47,9 +47,9 @@ In particular Sunstone provides a more user friendly way to manage the block vol
 
 You can access the OpenNebula GUI with your Cloud login password at this address:
 
-https://one-master.to.infn.it (user: sfarm / Cloud login password)
+https://one-master.to.infn.it
 
-(the INFN CA certificate should be imported in your browser).
+(the new [INFN CA certificate](https://security.fi.infn.it/CA/mgt/getCA.php) should be imported in your browser).
 
 The official OpenNebula documentation can be found [here](http://opennebula.org/documentation/archives/) (refer to release 4.8).
 
