@@ -17,8 +17,11 @@ In order to set-up the proper environment, use the _cloud-enter_ command (requir
     Type exit to return to your normal shell.
 
     cloud@infnto user: sfarm
-    sfarm@one-access.to.infn.it [~] > `
+    sfarm@one-access.to.infn.it [~] > 
 
+```html
+<font color="green"> Some green text </font>
+```
 #Elastic Virtual Farm model
 
 #Workflow explained
