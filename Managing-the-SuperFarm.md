@@ -34,7 +34,7 @@ The private key can be found in the `/users/sfarm/.ssh` directory on the front-e
 
 The commands that you will most often use are:
 
-    euca-run-instances ...    (to instantiate the SuperFarm)
+    euca-run-instances        (to instantiate the SuperFarm)
     euca-describe-instances   (to check the virtual machines allocated the newly created cluster)
     euca-associate-volume     (to attach the home and data directories to the farm head-node)
     euca-describe-volumes     (to list the available volumes)
