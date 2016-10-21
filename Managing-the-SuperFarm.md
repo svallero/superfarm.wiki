@@ -7,17 +7,17 @@ Login to the Cloud front-end server:
 
 In order to set-up the proper environment, use the _cloud-enter_ command (requires the Cloud login password):
 
-`[sfarm@one-access ~]$ cloud-enter 
-cloud user: sfarm
-password for cloud user "sfarm": ***********
-authenticating...ok
+    [sfarm@one-access ~]$ cloud-enter 
+    cloud user: sfarm
+    password for cloud user "sfarm": ***********
+    authenticating...ok
 
-EC2 commands start with euca-*, OpenNebula commands start with one*
-Use [Tab] to complete.
-Type exit to return to your normal shell.
+    EC2 commands start with euca-*, OpenNebula commands start with one*
+    Use [Tab] to complete.
+    Type exit to return to your normal shell.
 
-cloud@infnto user: sfarm
-sfarm@one-access.to.infn.it [~] > `
+    cloud@infnto user: sfarm
+    sfarm@one-access.to.infn.it [~] > `
 
 #Elastic Virtual Farm model
 
