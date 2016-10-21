@@ -1,3 +1,9 @@
+#Elastic Virtual Farm model
+
+An Elastic Virtual Farm is a cluster of virtual machines able to auto-scale according to the load. It runs a batch system based on [HTCondor](http://research.cs.wisc.edu/htcondor/). In its basic configuration, it's composed by a master and a (configurable) fixed number of workers. When the number of queued jobs exceeds the workers' capacity, new workers are istantiated automatically on the Cloud and undeployed whenever idle. This functionality is provided by a custom daemon, running on the master machine, called [elastiq](https://github.com/dberzano/elastiq).
+
+Each virtual farm runs in a [sandboxed environment](http://iopscience.iop.org/article/10.1088/1742-6596/513/3/032100/meta;jsessionid=FA5DBFD49C4999A4641C5F6809B13D43.c2.iopscience.cld.iop.org) within the Cloud. This means that each cluster has its own isolated virtual network and an associated VRouter acting as gateway and providing DHCP and DNS functionalities. One machine of the cluster, normally the master, can be assigned a public IP. This is called the elastic IP and corresponds to the VRouter public address. Once a virtual machine is assigned the elastic IP, a port forwarding rule is enabled on the VRouter for port 22. More ports can be forwarded on request.
+
 #Accessing the Torino INFN Cloud
 
 ##From the command line
@@ -53,8 +59,6 @@ https://one-master.to.infn.it
 
 The official OpenNebula documentation can be found [here](http://opennebula.org/documentation/archives/) (refer to release 4.8).
 
-
-#Elastic Virtual Farm model
 
 #Workflow explained
 
