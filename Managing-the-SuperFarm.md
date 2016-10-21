@@ -30,7 +30,7 @@ Note that a key-pair has already been created for the user _sfarm_.
     sfarm@one-access.to.infn.it [~] > euca-describe-keypairs 
     KEYPAIR	sfarm	39:66:3f:6c:fd:5e:42:8b:77:43:2c:b9:ae:c5:df:15
 
-The private key can be found in the `/users/sfam/.ssh` directory on the front-end server. 
+The private key can be found in the `/users/sfarm/.ssh` directory on the front-end server. 
 
 The commands that you will most often use are:
 
