@@ -25,7 +25,7 @@ Now you are able to query the INFN Torino Cloud through its Amazon EC2 Query API
 
 More information on how to operate the Cloud through its EC2 interface can be found in [this Wiki page](http://personalpages.to.infn.it/~berzano/cloud/user_guide.html#creating-and-deleting-vms). 
 
-Note that a key-pair has already been created for the user _sfarm_. 
+Note that a [key-pair](http://personalpages.to.infn.it/~berzano/cloud/user_guide.html#key-management) has already been created for the user _sfarm_, in order to access the farm virtual machines. 
 
     sfarm@one-access.to.infn.it [~] > euca-describe-keypairs 
     KEYPAIR	sfarm	39:66:3f:6c:fd:5e:42:8b:77:43:2c:b9:ae:c5:df:15
