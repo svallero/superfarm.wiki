@@ -4,6 +4,12 @@ An Elastic Virtual Farm is a cluster of virtual machines able to auto-scale acco
 
 Each virtual farm runs in a [sandboxed environment](http://iopscience.iop.org/article/10.1088/1742-6596/513/3/032100/meta;jsessionid=FA5DBFD49C4999A4641C5F6809B13D43.c2.iopscience.cld.iop.org) within the Cloud. This means that each cluster has its own isolated virtual network and an associated VRouter acting as gateway and providing DHCP and DNS functionalities. One machine of the cluster, normally the master, can be assigned a public IP. This is called the elastic IP and corresponds to the VRouter public address. Once a virtual machine is assigned the elastic IP, a port forwarding rule is enabled on the VRouter for port 22. More ports can be forwarded on request.
 
+###The CernVM ecosystem
+
+The Operating System of the SuperFarm virtual instances is [CernVM 3](http://cernvm.cern.ch/portal/release_3.6.2): it is based on Scientific Linux 6 combined with a custom, virtualization-friendly Linux kernel. It is distributed as a read-only lightweight image (~20MB) containing a Linux kernel and the [CernVM-FS](http://cernvm.cern.ch/portal/filesystem) client. The rest of the operating system is downloaded and cached on demand by CernVM-FS. The CernVM-FS filesystem also provides the LHC experiments' software and dependencies (i.e. ROOT, compilers) and many other useful packages. 
+The SuperFarm virtual cluster is configured through the CernVM-Online web appliance. 
+
+Start [here](https://cernvm.cern.ch/) to navigate the CernVM ecosystem.
 #Accessing the Torino INFN Cloud
 
 ##From the command line
@@ -60,6 +66,8 @@ https://one-master.to.infn.it
 The official OpenNebula documentation can be found [here](http://opennebula.org/documentation/archives/) (refer to release 4.8).
 
 
-#Workflow explained
+#Deploy a new SuperFarm
 
-#Toolbox explained
+#More on data volumes
+
+#Managing users
