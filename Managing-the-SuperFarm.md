@@ -67,7 +67,12 @@ The official OpenNebula documentation can be found [here](http://opennebula.org/
 
 
 #Deploy a new SuperFarm
+Login to the [CernVM-Online](https://cernvm-online.cern.ch/user/login) web appliance. You can either use your CERN account or register a new user.
+From your Dashboard you will have to create two virtual machine templates, for the SFarm head-node and workers respectively.
+Click the _Create context_ button on the left-side menu.
 
+
+ 
 #More on data volumes
 
 #Managing users
