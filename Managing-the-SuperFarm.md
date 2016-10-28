@@ -68,10 +68,61 @@ The official OpenNebula documentation can be found [here](http://opennebula.org/
 
 #Deploy a new SuperFarm
 Login to the [CernVM-Online](https://cernvm-online.cern.ch/user/login) web appliance. You can either use your CERN account or register a new user.
-From your Dashboard you will have to create two virtual machine templates, for the SFarm head-node and workers respectively.
-Click the _Create context_ button on the left-side menu.
+
+From your Dashboard you will have to create two virtual machine templates, for the SuperFarm head-node and workers respectively. Then you should create a cluster definition using these templates and deploy it on the INFN Torino Cloud.
+
+We provide an example on head and worker definition on the [CernVM-Online Marketplace](TODO): they are called TODO. You can either import the initial templates from there (password protected) or create them from scratch as outlined in the following sections. Please copy carefully all the options illustrated in the screenshots below. All other sections are left untouched. 
+
+To create the virtual machine templates, click the _Create context_ button on the left-side menu of your Dashboard.
+
+[[https://github.com/svallero/superfarm/blob/master/.images/create_context.png]]
+
+Each time you need to update a template definition, use the _Clone_ button on the right side of your context definition. The version number of the template will be automatically incremented in the _Context name_. It is a good practice to write down the new features implemented in the _Description_ section. Then, a new cluster template should be created using the updated node template. 
+
+## Head-node context 
+
+### General section
+Please remember to specify a _secret key_ to protect your template definition, especially if you intend to publish it on the Marketplace, since it may contain sensitive data (i.e. passwords).
+
+[[https://github.com/svallero/superfarm/blob/master/.images/general.png]]
+
+### CernVM-FS (CVMFS) section
+The proxy server must be set to the INFN Torino Squid server.
+
+[[https://github.com/svallero/superfarm/blob/master/.images/cvmfs.png]]
+
+### Users section
+The root user login is allowed only via RSA key. Optionally, one can specify a _backdoor_ privileged user, for emergency login with password. 
+
+[[https://github.com/svallero/superfarm/blob/master/.images/users.png]]
+
+### CernVM section
+This section steers the configuration of the CernVM operating system.
+
+[[https://github.com/svallero/superfarm/blob/master/.images/cernvm.png]]
+
+### Root SSH Key section
+Specify the public key used to connect to the virtual machine as the root user. The private counterpart of this key can be found on one-access.to.infn.it as explained earlier. Alternatively you can create your own key-pair. This step is not necessary, since you will associate the key-pair to the head-node also in the cluster definition.
+
+### Startup script section 
+This is a crucial section since here you can specify the custom configuration for the head-node, it will be executed at boot time. An example of [the script](dummy) can be found in this repository. 
+
+The script executes the following steps:
+* bla
+* bla
+
+### Condor Batch configuration
+Turn the switch on in order to enable the automatic installation and configuration of the HTCondor batch system. The _Shared secret_ is used for secure communication between the HTCondor master and the worker-nodes. It can be set to any alphanumeric combination f characters and should be copied in the workers template.  
+
+[[https://github.com/svallero/superfarm/blob/master/.images/condor.png]]
 
 
+Finally click the _Create context_ button.
+
+
+## Worker-node context 
+
+## Create and deploy the virtual cluster
  
 #More on data volumes
 
