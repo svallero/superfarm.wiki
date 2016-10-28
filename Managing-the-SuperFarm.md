@@ -108,8 +108,8 @@ Specify the public key used to connect to the virtual machine as the root user. 
 This is a crucial section since here you can specify the custom configuration for the head-node, it will be executed at boot time. An example of [the script](dummy) can be found in this repository. 
 
 The script executes the following steps:
-* bla
-* bla
+* TODO: script dummy da mettere su git
+* TODO: vedi questione alice-login nello script
 
 ### Condor Batch configuration
 Turn the switch on in order to enable the automatic installation and configuration of the HTCondor batch system. The _Shared secret_ is used for secure communication between the HTCondor master and the worker-nodes. It can be set to any alphanumeric combination f characters and should be copied in the workers template.  
