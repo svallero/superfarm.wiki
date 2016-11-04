@@ -159,10 +159,9 @@ Remember to specify the same _Shared secret_ that you configured for the head-no
 
 Finally click the _Create context_ button.
 
-
-
 ## Create and deploy the virtual cluster
- 
+Now it is time to associate the head and worker templates to form a cluster definition. 
+
 #More on data volumes
 
 #Managing users
