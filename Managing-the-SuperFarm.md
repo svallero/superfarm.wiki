@@ -266,5 +266,21 @@ and connect to it using the private key:
 Before enabling the user login (by removing the `/etc/nologin` file), the persistent data-volumes should be attached to the head-node instance, mounted and NFS exported. See the next section for instructions. 
 
 #Attach the data volumes
-In order to attach the persistent data-volumes, we suggest to proceed from the Sunstone GUI. Click on the head-node entry and then select the _Storage_ tab.
+In order to attach the persistent data-volumes, we suggest to proceed from the Sunstone GUI. Click on the head-node entry and then select the _Storage_ tab. Click the _Attach disk_ button and select the desired volume. The two volumes to be attached are:
+* sfarm-Home (id. 784)
+* teoQCD-data (id. 799)
+Please attach them in this order to preserve the correct device  mapping to `/dev/vdd` and `/dev/vde` respectively.
+
+[[https://github.com/svallero/superfarm/blob/master/.images/storage.png]]
+
+The startup procedure produces the script `/root/mount_stuff.sh`. Please have a look at its contents to check if everything is correct, then execute it. It will mount and NFS export the persistent volumes. 
+In case the volumes are not properly imported by the nodes, delete the node instances. They will be recreated after some minute by the _elastiq_ daemon.
+
+Before removing the _nologin_ file, please check:
+* that the persistent volumes are mounted correctly in /home and /teodata
+* that the mapping of their sub-directories to users is correct
+* that the volumes are imported by the nodes (you can ssh to the nodes private address using the sfarm.pem key from the head-node)
+* that the users are imported by the nodes using NIS
+* that elastiq is running without errors: `service elastiq log`
+* that nodes joined the HTCondor pool: `condor_status`   
 #Manage users
