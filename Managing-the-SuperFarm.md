@@ -105,11 +105,19 @@ This section steers the configuration of the CernVM operating system.
 Specify the public key used to connect to the virtual machine as the root user. The private counterpart of this key can be found on one-access.to.infn.it as explained earlier. Alternatively you can create your own key-pair. This step is not necessary, since you will associate the key-pair to the head-node also in the cluster definition.
 
 ### Startup script section 
-This is a crucial section since here you can specify the custom configuration for the head-node, it will be executed at boot time. An example of [the script](dummy) can be found in this repository. 
+This is a crucial section since here you can specify the custom configuration for the head-node, it will be executed at boot time. An example of [the script](https://github.com/svallero/superfarm/blob/master/admin/startup_script_example.sh) can be found in this repository. Comments that start with _#Change_ give you a hint of things you might want to configure.
 
 The script executes the following steps:
-* TODO: script dummy da mettere su git
-* TODO: vedi questione alice-login nello script
+* set-up the NIS server to sync users between head node and workers
+* set-up the NFS server to export the home directory and other volumes to all nodes
+* add users
+* prevent user login at startup (you should mount the persistent volumes first)
+* create the _alice-login_ script
+* configure user quotas in HTCondor
+* fix the _boto_ version to be compatible with the Cloud EC2 server version (_boto_ is a Python interface to EC2)
+* import latest INFN CA certificate (required by _boto_)
+* set the memory limits for specific group of Linux users
+* configure [Monit](https://mmonit.com/monit/) to monitor disk usage
 
 ### Condor Batch configuration
 Turn the switch on in order to enable the automatic installation and configuration of the HTCondor batch system. The _Shared secret_ is used for secure communication between the HTCondor master and the worker-nodes. It can be set to any alphanumeric combination of characters and should be copied in the workers template.  
