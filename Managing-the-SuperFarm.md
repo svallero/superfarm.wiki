@@ -236,7 +236,10 @@ Specify the names of the templates you created previously. Do not forget to prov
 Finally click the _Save this Cluster Definition_ button.
 
 ## Deploy the virtual cluster
+Click the _Deploy_ button on the right hand side of the cluster definition. 
 
+[[https://github.com/svallero/superfarm/blob/master/.images/cluster_deploy.png]]
+ 
 #More on data volumes
 
 #Managing users
