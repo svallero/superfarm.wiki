@@ -161,6 +161,13 @@ Finally click the _Create context_ button.
 
 ## Create and deploy the virtual cluster
 Now it is time to associate the head and worker templates to form a cluster definition. 
+To create the cluster, click the _Create cluster_ button on the left-side menu of your Dashboard.
+
+[[https://github.com/svallero/superfarm/blob/master/.images/create_cluster.png]]
+
+As for the virtual machine templates, choose a cluster name, description and password.
+
+[[https://github.com/svallero/superfarm/blob/master/.images/cluster_general.png]]
 
 #More on data volumes
 
