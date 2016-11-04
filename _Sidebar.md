@@ -12,6 +12,6 @@
 * [Configure the virtual cluster](#configure-the-virtual-cluster)
 * [Deploy the virtual cluster](#deploy-the-virtual-cluster)
 
-[More on data volumes](#more-on-data-volumes)
+[Attach the data volumes](#attach-the-data-volumes)
 
-[Managing users](#managing-users)
+[Manage users](#manage-users)
