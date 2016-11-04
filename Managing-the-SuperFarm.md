@@ -167,7 +167,14 @@ To create the cluster, click the _Create cluster_ button on the left-side menu o
 
 As for the virtual machine templates, choose a cluster name, description and password.
 
-[[https://github.com/svallero/superfarm/blob/master/.images/cluster_general.png]]
+### EC2 credentials for your cloud
+Set-up the Cloud endpoint and the credentials for the user _sfarm_. The _Secret key_ is the hashed version of the password, obtained with:
+
+    echo $EC2_SECRET_KEY
+
+(after having set the cloud environment on one-access.to.infn.it).
+
+[[https://github.com/svallero/superfarm/blob/master/.images/cluster_credentials.png]]
 
 #More on data volumes
 
