@@ -228,6 +228,12 @@ After modifying the file, the daemon should be restarted:
 
     service elastiq restart
 
+### Context for the Head Node and the Worker Nodes
+Specify the names of the templates you created previously. Do not forget to provide the encryption password you used to crate the templates.
+ 
+[[https://github.com/svallero/superfarm/blob/master/.images/cluster_context_head.png]]
+
+Finally click the _Save this Cluster Definition_ button.
 
 ## Deploy the virtual cluster
 
