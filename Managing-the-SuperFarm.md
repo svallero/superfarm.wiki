@@ -266,5 +266,5 @@ and connect to it using the private key:
 Before enabling the user login (by removing the `/etc/nologin` file), the persistent data-volumes should be attached to the head-node instance, mounted and NFS exported. See the next section for instructions. 
 
 #Attach the data volumes
-
-#Managing users
+In order to attach the persistent data-volumes, we suggest to proceed from the Sunstone GUI. Click on the head-node entry and then select the _Storage_ tab.
+#Manage users
