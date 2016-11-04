@@ -215,7 +215,20 @@ For multi-threaded jobs (i.e. MPI) more configuration is needed. Please contact 
 * **VM deployment time (seconds):** usual time for a virtual machine to be fully contextualized and to join the HTCondor pool. Although just indicative, this parameter should be set to a reasonable value, in order to prevent _elastiq_ to launch additional VMs if the requested ones did not join the pool yet. 
 
 [[https://github.com/svallero/superfarm/blob/master/.images/cluster_elastiq.png]]
+
 ### Cluster size limits
+The _Minimum number of workers_ is the number of VMs that will always be running, irrespective of the number of queued jobs.
+
+The _Maximum number of workers_ is the maximum number of VMs that the _elastiq_ daemon is allowed to deploy on the Cloud. 
+
+[[https://github.com/svallero/superfarm/blob/master/.images/cluster_limits.png]]
+
+These parameters and the previous ones can be modified at runtime, by editing the file: `/etc/elastiq.conf`.
+After modifying the file, the daemon should be restarted:
+
+    service elastiq restart
+
+
 ## Deploy the virtual cluster
 
 #More on data volumes
