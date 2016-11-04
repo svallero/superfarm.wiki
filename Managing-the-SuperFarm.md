@@ -159,7 +159,7 @@ Remember to specify the same _Shared secret_ that you configured for the head-no
 
 Finally click the _Create context_ button.
 
-## Create and deploy the virtual cluster
+## Configure the virtual cluster
 Now it is time to associate the head and worker templates to form a cluster definition. 
 To create the cluster, click the _Create cluster_ button on the left-side menu of your Dashboard.
 
@@ -175,6 +175,48 @@ Set-up the Cloud endpoint and the credentials for the user _sfarm_. The _Secret 
 (after having set the cloud environment on one-access.to.infn.it).
 
 [[https://github.com/svallero/superfarm/blob/master/.images/cluster_credentials.png]]
+
+### Configuration of the CernVM Virtual Machines
+In this section you specify the base image for all the cluster instances and their flavour: the flavour defines the number of CPUs, memory and the virtual private network. Here you should also specify the RSA key name as it is given by:
+
+    euca-describe-keypairs
+
+The public key will be shipped by OpenNebula to the virtual machines, you should use the private counterpart lo login as _root_ user.
+
+[[https://github.com/svallero/superfarm/blob/master/.images/cluster_vms.png]]
+
+### Automatic elasticity configuration
+This is the configuration section for the _elastiq_ daemon. 
+Below a brief explanation of the entries:
+* **Check queue every (seconds):** polling time with which the HTCondor queue is checked for waiting jobs
+* **Min job waiting time (seconds):** minimum amount of time for jobs to be waiting in the queue before a new virtual machine is requested
+* **Number of jobs per VM:** this parameter should be set to the number of cores of the virtual machine. For example a _m1.large_ VM will host 6 HTCondor workers. Each worker corresponds to a single core. Below the output of the _condor_status_ command in the case of a single _m1.large_ machine: 
+
+```
+[root@node-036 ~]# condor_status
+Name               OpSys      Arch   State     Activity LoadAv Mem   ActvtyTime
+
+slot1@172-16-215-3 LINUX      X86_64 Unclaimed Idle      0.000 2506  0+00:33:39
+slot2@172-16-215-3 LINUX      X86_64 Unclaimed Idle      0.000 2506  1+05:54:35
+slot3@172-16-215-3 LINUX      X86_64 Unclaimed Idle      0.000 2506  1+06:01:08
+slot4@172-16-215-3 LINUX      X86_64 Unclaimed Idle      0.000 2506  1+06:05:48
+slot5@172-16-215-3 LINUX      X86_64 Unclaimed Idle      0.000 2506  1+06:09:55
+slot6@172-16-215-3 LINUX      X86_64 Unclaimed Idle      0.000 2506 28+22:28:26
+                     Machines Owner Claimed Unclaimed Matched Preempting
+
+        X86_64/LINUX        6     0       0         6       0          0
+
+               Total        6     0       0         6       0          0
+```
+For multi-threaded jobs (i.e. MPI) more configuration is needed. Please contact the [Cloud administrators](mailto:svallero@to.infn.it,bagnasco@to.infn.it) in this case.
+
+* **Check VMs every (seconds):** polling time to check the actual number of running virtual machines
+* **Kill inactive VMs after (seconds):** a virtual machine should be idle for this number of seconds before it is undeployed
+* **VM deployment time (seconds):** usual time for a virtual machine to be fully contextualized and to join the HTCondor pool. Although just indicative, this parameter should be set to a reasonable value, in order to prevent _elastiq_ to launch additional VMs if the requested ones did not join the pool yet. 
+
+[[https://github.com/svallero/superfarm/blob/master/.images/cluster_elastiq.png]]
+
+## Deploy the virtual cluster
 
 #More on data volumes
 
