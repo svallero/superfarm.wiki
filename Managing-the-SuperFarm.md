@@ -71,7 +71,7 @@ Login to the [CernVM-Online](https://cernvm-online.cern.ch/user/login) web appli
 
 From your Dashboard you will have to create two virtual machine templates, for the SuperFarm head-node and workers respectively. Then you should create a cluster definition using these templates and deploy it on the INFN Torino Cloud.
 
-We provide an example on head and worker definition on the [CernVM-Online Marketplace](TODO): they are called TODO. You can either import the initial templates from there (password protected) or create them from scratch as outlined in the following sections. Please copy carefully all the options illustrated in the screenshots below. All other sections are left untouched. 
+We provide an example on head and worker definition on the [CernVM-Online Marketplace](https://cernvm-online.cern.ch/market/list): they are called _SuperFarm Head Beta vXXX_ and _SuperFarm Node Beta vXXX_ in the repository _Experimental_. You can either import the initial templates from there (password protected) or create them from scratch as outlined in the following sections. Please copy carefully all the options illustrated in the screenshots below. All other sections are left untouched. 
 
 To create the virtual machine templates, click the _Create context_ button on the left-side menu of your Dashboard.
 
