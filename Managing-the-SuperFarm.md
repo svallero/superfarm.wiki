@@ -112,7 +112,7 @@ The script executes the following steps:
 * TODO: vedi questione alice-login nello script
 
 ### Condor Batch configuration
-Turn the switch on in order to enable the automatic installation and configuration of the HTCondor batch system. The _Shared secret_ is used for secure communication between the HTCondor master and the worker-nodes. It can be set to any alphanumeric combination f characters and should be copied in the workers template.  
+Turn the switch on in order to enable the automatic installation and configuration of the HTCondor batch system. The _Shared secret_ is used for secure communication between the HTCondor master and the worker-nodes. It can be set to any alphanumeric combination of characters and should be copied in the workers template.  
 
 [[https://github.com/svallero/superfarm/blob/master/.images/condor.png]]
 
