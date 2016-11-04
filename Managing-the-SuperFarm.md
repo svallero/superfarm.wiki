@@ -277,10 +277,27 @@ The startup procedure produces the script `/root/mount_stuff.sh`. Please have a 
 In case the volumes are not properly imported by the nodes, delete the node instances. They will be recreated after some minute by the _elastiq_ daemon.
 
 Before removing the _nologin_ file, please check:
-* that the persistent volumes are mounted correctly in /home and /teodata
+* that the persistent volumes are mounted correctly in `/home` and `/teodata`
 * that the mapping of their sub-directories to users is correct
 * that the volumes are imported by the nodes (you can ssh to the nodes private address using the sfarm.pem key from the head-node)
 * that the users are imported by the nodes using NIS
 * that elastiq is running without errors: `service elastiq log`
-* that nodes joined the HTCondor pool: `condor_status`   
+* that nodes joined the HTCondor pool: `condor_status`  
+ 
 #Manage users
+To add a new user at runtime, follow the procedure of the start-up script:
+
+    useradd -m -u <uid> -g <group> -p <default_password_encrypted> <username>
+
+(remember to add a line in the start-up script on CernVM-online). 
+The change should be updated in NIS, in order to propagate it to all the workers:
+
+    cd /var/yp
+    make
+    
+
+To change a user password use:
+
+    yppasswd <username>
+
+the change is propagated automatically. 
