@@ -9,7 +9,8 @@
 [Deploy a new SuperFarm](#deploy-a-new-superfarm)
 * [Head-node context](#head-node-context) 
 * [Worker-node context](#worker-node-context) 
-* [Create and deploy the virtual cluster](#create-and-deploy-the-virtual-cluster)
+* [Configure the virtual cluster](#configure-the-virtual-cluster)
+* [Deploy the virtual cluster](#deploy-the-virtual-cluster)
 
 [More on data volumes](#more-on-data-volumes)
 
