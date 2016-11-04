@@ -240,6 +240,19 @@ Click the _Deploy_ button on the right hand side of the cluster definition.
 
 [[https://github.com/svallero/superfarm/blob/master/.images/cluster_deploy.png]]
  
+Copy the deploy string and paste it on one-access.to.infn.it, after having set-up the Cloud environment with the _cloud-enter_ script.
+
+[[https://github.com/svallero/superfarm/blob/master/.images/cluster_deploy_string.png]]
+
+This will launch the head node on the Cloud. After the node bootstrap has finished and all services are started, _elastiq_ will start the minimum number of workers requested in the configuration. 
+To check if the new virtual machines are created you can use the command:
+
+    euca-describe-instances
+
+Alternatively, as we suggest, use the Sunstone GUI. In this way you will be able to check the VM bootstrap from the VNC console. We also suggest to change the name of the head node to a meaningful name, not to confuse it with the workers. This can be done from the GUI, by clicking on the instance entry.
+
+[[https://github.com/svallero/superfarm/blob/master/.images/cluster_sunstone.png]]
+
 #More on data volumes
 
 #Managing users
