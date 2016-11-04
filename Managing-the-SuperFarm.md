@@ -257,7 +257,7 @@ Alternatively, as we suggest, use the Sunstone GUI. In this way you will be able
 
 Finally, associate the elastic public IP to the head node:
 
-   euca-associate-address 193.205.66.215 -i ami-00000XXX
+    euca-associate-address 193.205.66.215 -i ami-00000XXX
 
 and login to it using the private key:
 
