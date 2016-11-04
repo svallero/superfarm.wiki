@@ -87,7 +87,7 @@ Please remember to specify a _secret key_ to protect your template definition, e
 [[https://github.com/svallero/superfarm/blob/master/.images/general.png]]
 
 ### CernVM-FS (CVMFS) section
-The proxy server must be set to the INFN Torino Squid server.
+Enable the ALICE repository. The proxy server must be set to the INFN Torino Squid server.
 
 [[https://github.com/svallero/superfarm/blob/master/.images/cvmfs.png]]
 
@@ -129,6 +129,37 @@ Finally click the _Create context_ button.
 
 
 ## Worker-node context 
+### General section
+As for the head-node template, remember to specify a _secret key_ to protect your template definition, especially if you intend to publish it on the Marketplace, since it may contain sensitive data (i.e. passwords).
+
+### CernVM-FS (CVMFS) section
+Same as for the head-node.
+
+### Users section
+Same as for the head-node.
+
+### CernVM section
+Same as for the head-node.
+
+### Root SSH Key section
+Same as for the head-node.
+
+### Startup script section 
+The [start-up script](https://github.com/svallero/superfarm/blob/master/admin/node_startup_script_example.sh) is simpler in this case. The main steps it executes are:
+* stop HTCondor so that nodes do not add themselves to the pool prior to being configured
+* set-up the NIS client to import users from the head-node
+* mount (using NFS) the persistent volumes
+* restart the HTCondor service
+
+### Condor Batch configuration
+Remember to specify the same _Shared secret_ that you configured for the head-node. The _Master hostname_ variable should be set to _%ipv4%_ as in the snapshot below, in order to point to the correct head-node. The hostname will be automatically set to the head-node IP address during the cluster deployment.
+
+[[https://github.com/svallero/superfarm/blob/master/.images/condor_node.png]]
+
+
+Finally click the _Create context_ button.
+
+
 
 ## Create and deploy the virtual cluster
  
