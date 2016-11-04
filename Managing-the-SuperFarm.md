@@ -259,11 +259,12 @@ Finally, associate the elastic public IP to the head node:
 
     euca-associate-address 193.205.66.215 -i ami-00000XXX
 
-and login to it using the private key:
+and connect to it using the private key:
 
     ssh -i ~/.ssh/sfarm.pem cloud-gw-215.to.infn.it
 
+Before enabling the user login (by removing the `/etc/nologin` file), the persistent data-volumes should be attached to the head-node instance, mounted and NFS exported. See the next section for instructions. 
 
-#More on data volumes
+#Attach the data volumes
 
 #Managing users
