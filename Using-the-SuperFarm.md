@@ -48,10 +48,8 @@ On the SuperFarm you have the possibility to select exactly the same packages av
 
 A detailed documentation of the HTCondor batch system can be found [here](https://research.cs.wisc.edu/htcondor/). We suggest to start from the [Quick Start Guide](https://research.cs.wisc.edu/htcondor/manual/quickstart.html).
 
-TOD: Condor_status, virtual machines e quote.
-
-
-
-
+TODO: Condor_status, virtual machines e quote.
 
 # Contacts
+
+TODO
