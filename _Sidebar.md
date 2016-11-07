@@ -5,7 +5,7 @@
 
 [A note on the filesystem](using-the-superfarm#a-note-on-the-filesystem)
 
-[set-up the ALICE environment](using-the-superfarm#set-up-the-alice-environment)
+[Set-up the ALICE environment](using-the-superfarm#set-up-the-alice-environment)
 
 ## Managing the SuperFarm
 [Elastic Virtual Farm model](managing-the-superfarm#elastic-virtual-farm-model)
