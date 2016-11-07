@@ -9,6 +9,8 @@
 
 [Submitting HTCondor jobs](using-the-superfarm#submitting-htcondor-jobs)
 
+[Contacts](using-the-superfarm#contacts)
+
 
 ## Managing the SuperFarm
 [Elastic Virtual Farm model](managing-the-superfarm#elastic-virtual-farm-model)
