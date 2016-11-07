@@ -26,7 +26,7 @@ The _home_ directory is shared among all the cluster virtual machines using NFS.
 
 We remind you here that the Cloud environment is _ephemeral_ by definition. The _home_ directories and the dedicated storages are persistent, but no back-up is performed. Therefore, it's up to you to take care to back-up your data to some other location if necessary.  
 
-# Set-up the ALICE environment (optional)
+# Set-up the ALICE environment
 In order to set-up the proper runtime environment to run the ALICE software, use the `alice-login` script:
 
     [user@node-036 ~]$ alice-login --help
