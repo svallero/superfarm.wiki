@@ -1,5 +1,5 @@
 ## Managing the SuperFarm
-[Elastic Virtual Farm model](#elastic-virtual-farm-model)
+[[Elastic Virtual Farm model]](#elastic-virtual-farm-model)
 * [The CernVM ecosystem](#the-cernvm-ecosystem)
 
 [Accessing the Torino INFN Cloud](#accessing-the-torino-infn-cloud)
