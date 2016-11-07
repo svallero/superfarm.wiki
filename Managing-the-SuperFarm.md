@@ -14,8 +14,19 @@ Start [here](https://cernvm.cern.ch/) to navigate the CernVM ecosystem.
 
 <p align="center"><img src="https://github.com/svallero/superfarm/blob/master/.images/Cloud_sketch.png" width="700"></p>
 
+**Access server (one-access.to.infn.it):** it is used to deploy the virtual cluster on the Cloud. It is a virtual machine with the OpenNebula clients and the Euca2ools installed (more on this later). A script (called _cloud-enter_) is used to set-up the Cloud endpoint and the credentials for the administrator user _sfarm_. One must distinguish between two types of credentials:
+
+* CLOUD user: it's the OpenNebula tenant. It's credentials are used to authenticate to the Cloud service and deploy virtual machines. It is associated with a pair of RSA keys (public/private) used to access its own virtual machines.
+* LINUX user: used to connect (ssh) to the access server. It is not mapped to a specific Cloud user: any Linux user can contact the Cloud end-point using the _cloud-enter_script.
+
+For convenience both users are called _sfarm_, but one shall keep in mind the distinction between them since they can have different passwords. 
+
+**Front-end server (one-master.to.infn.it):** this is the Cloud management server, running the OpenNebula service. The SuperFarm administrator is not allowed to login to this machine. She must use the Cloud clients instead, for remote calls. 
+
+**SuperFarm head-node (cloud-gw-215.to.infn.it):** this is the HTCondor pool master. The SuperFarm administrator can login as _root_ user, using the RSA key-pair corresponding to the Cloud tenant _sfarm_. Other farm users must have their unprivileged Linux credentials on this machine. It is up to the SuperFarm administrator to manage the pool users. Users connect to this machine to launch their jobs on the cluster. 
+
 ##From the command line
-Login to the Cloud front-end server:
+Login to the Cloud access server:
 
     ssh sfarm@one-access.to.infn.it (Linux login password)
 
