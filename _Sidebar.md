@@ -7,6 +7,9 @@
 
 [Set-up the ALICE environment](using-the-superfarm#set-up-the-alice-environment)
 
+[Submitting HTCondor jobs](using-the-superfarm#submitting-htcondor-jobs)
+
+
 ## Managing the SuperFarm
 [Elastic Virtual Farm model](managing-the-superfarm#elastic-virtual-farm-model)
 * [The CernVM ecosystem](managing-the-superfarm#the-cernvm-ecosystem)
