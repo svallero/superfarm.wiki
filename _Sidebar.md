@@ -1,3 +1,6 @@
+## Using the SuperFarm
+[Accessing the Torino INFN Cloud](using-the-superfarm#accessing-the-torino-infn-cloud)
+
 ## Managing the SuperFarm
 [Elastic Virtual Farm model](managing-the-superfarm#elastic-virtual-farm-model)
 * [The CernVM ecosystem](managing-the-superfarm#the-cernvm-ecosystem)
@@ -16,5 +19,3 @@
 
 [Manage users](managing-the-superfarm#manage-users)
 
-## Using the SuperFarm
-[Accessing the Torino INFN Cloud](using-the-superfarm#accessing-the-torino-infn-cloud)
