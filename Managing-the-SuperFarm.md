@@ -12,12 +12,12 @@ The SuperFarm virtual cluster is configured through the [CernVM-Online](https://
 Start [here](https://cernvm.cern.ch/) to navigate the CernVM ecosystem.
 #Accessing the Torino INFN Cloud
 
-<p align="center"><img src="https://github.com/svallero/superfarm/blob/master/.images/Cloud_sketch.png" width="700"></p>
+<p align="center"><img src="https://github.com/svallero/superfarm/blob/master/.images/Cloud_sketch.jpg" width="700"></p>
 
 **Access server (one-access.to.infn.it):** it is used to deploy the virtual cluster on the Cloud. It is a virtual machine with the OpenNebula clients and the Euca2ools installed (more on this later). A script (called _cloud-enter_) is used to set-up the Cloud endpoint and the credentials for the administrator user _sfarm_. One must distinguish between two types of credentials:
 
-* CLOUD user: it's the OpenNebula tenant. It's credentials are used to authenticate to the Cloud service and deploy virtual machines. It is associated with a pair of RSA keys (public/private) used to access its own virtual machines.
-* LINUX user: used to connect (ssh) to the access server. It is not mapped to a specific Cloud user: any Linux user can contact the Cloud end-point using the _cloud-enter_ script.
+* CLOUD USER: it's the OpenNebula tenant. It's credentials are used to authenticate to the Cloud service and deploy virtual machines. It is associated with a pair of RSA keys (public/private) used to access its own virtual machines.
+* LINUX USER: used to connect (ssh) to the access server. It is not mapped to a specific Cloud user: any Linux user can contact the Cloud end-point using the _cloud-enter_ script.
 
 For convenience both users are called _sfarm_, but one shall keep in mind the distinction between them since they can have different passwords. 
 
