@@ -299,7 +299,9 @@ The change should be updated in NIS, in order to propagate it to all the workers
     cd /var/yp
     make
     
-Update the HTCondor quotas, by adding the new user to the list of REAL_USERS in the file `/etc/condor/config.d/60vafquotas`. Then reload the service: `service condor reload`.
+Update the HTCondor quotas, by adding the new user to the list of REAL_USERS in the file `/etc/condor/config.d/60vafquotas`. Then reload the service: 
+
+    service condor reload
 
 Finally, update the head-node start-up script by adding the line to add the new user and by modifying the HTCondor configuration file. It is important to create a new user at runtime and then deploy a new farm, if necessary. In this way the user's home directory is created on the persistent disk. On the contrary, if a new user is configured on CernVM Online only when deploying a new farm, the home will non be created on the persistent volume (which is not mounted yet at boot time) and you will need to add the user's home directory with proper permissions in a second moment.  
 
