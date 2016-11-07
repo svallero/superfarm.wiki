@@ -105,7 +105,7 @@ This section steers the configuration of the CernVM operating system.
 Specify the public key used to connect to the virtual machine as the _root_ user. The private counterpart of this key can be found on _one-access.to.infn.it_ as explained earlier. Alternatively, you can create your own key-pair. Note that this step is not necessary, since you will associate the key-pair to the head-node also in the cluster definition.
 
 ### Startup script section 
-This is a crucial section since here you can specify the custom configuration for the head-node, it will be executed at boot time. An example of [the script](https://github.com/svallero/superfarm/blob/master/admin/startup_script_example.sh) can be found in this repository. Comments that start with _#Change_ give you a hint of things you might want to configure.
+This is a crucial section since here you can specify the custom configuration for the head-node, it will be executed at boot time. An example of [the script](https://github.com/svallero/superfarm/blob/master/admin/head_startup_script_example.sh) can be found in this repository. Comments that start with _#Change_ give you a hint of things you might want to configure.
 
 The script executes the following steps:
 * set-up the NIS server to sync users between head node and workers
