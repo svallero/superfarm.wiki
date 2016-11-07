@@ -54,4 +54,4 @@ TODO: Esempio con env, $cluster e argomenti (seed).
 
 # Contacts
 
-TODO
+TODO: anche mailing list x status cloud.
