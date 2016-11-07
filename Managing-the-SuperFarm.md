@@ -12,7 +12,7 @@ The SuperFarm virtual cluster is configured through the [CernVM-Online](https://
 Start [here](https://cernvm.cern.ch/) to navigate the CernVM ecosystem.
 #Accessing the Torino INFN Cloud
 
-[[https://github.com/svallero/superfarm/blob/master/.images/Cloud_sketch.png]]
+[[https://github.com/svallero/superfarm/blob/master/.images/Cloud_sketch.pdf]]
 
 ##From the command line
 Login to the Cloud front-end server:
