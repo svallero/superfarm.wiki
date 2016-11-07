@@ -1,7 +1,7 @@
 ## Using the SuperFarm
 [What is the SuperFarm?](using-the-superfarm#what-is-the-superfarm?)
 
-[Accessing the Torino INFN Cloud](using-the-superfarm#accessing-the-torino-infn-cloud)
+[Accessing the SuperFarm](using-the-superfarm#accessing-the-superfarm)
 
 ## Managing the SuperFarm
 [Elastic Virtual Farm model](managing-the-superfarm#elastic-virtual-farm-model)
