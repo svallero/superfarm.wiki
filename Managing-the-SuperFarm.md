@@ -286,18 +286,27 @@ Before removing the _nologin_ file, please check:
 * that the nodes joined the HTCondor pool: `condor_status`  
  
 #Manage users
+### Create a new user
 To add a new user at runtime, follow the procedure of the start-up script:
 
     useradd -m -u <uid> -g <group> -p <default_password_encrypted> <username>
 
-(remember to add a line in the start-up script on CernVM-online). 
+or skip the -p option and enter the default password when prompted.
+This will also create the user's directory on the persistent volume. 
+
 The change should be updated in NIS, in order to propagate it to all the workers:
 
     cd /var/yp
     make
     
+Update the HTCondor quotas, by adding the new user to the list of REAL_USERS in the file `/etc/condor/config.d/60vafquotas`. Then reload the service: `service condor reload`.
 
-To change a user password use:
+Finally, update the head-node start-up script by adding the line to add the new user and by modifying the HTCondor configuration file. It is important to create a new user at runtime and then deploy a new farm, if necessary. In this way the user's home directory is created on the persistent disk. On the contrary, if a new user is configured on CernVM Online only when deploying a new farm, the home will non be created on the persistent volume (which is not mounted yet at boot time) and you will need to add the user's home directory with proper permissions in a second moment.  
+
+Then ask the [Cloud administrators](mailto:svallero@to.infn.it,bagnasco@to.infn.it) to add the user to the INFN Torino Cloud users mailing-list: utenticloud@lists.to.infn.it. 
+ 
+### Change a user's password
+To change a user's password use:
 
     yppasswd <username>
 
