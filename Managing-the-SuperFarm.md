@@ -1,13 +1,13 @@
 #Elastic Virtual Farm model
 
-An Elastic Virtual Farm is a cluster of virtual machines able to auto-scale according to the load. It runs a batch system based on [HTCondor](http://research.cs.wisc.edu/htcondor/). In its basic configuration, it's composed by a master and a (configurable) fixed number of workers. When the number of queued jobs exceeds the workers' capacity, new workers are istantiated automatically on the Cloud and undeployed whenever idle. This functionality is provided by a custom daemon, running on the master machine, called [elastiq](https://github.com/dberzano/elastiq).
+An Elastic Virtual Farm is a cluster of virtual machines (VMs) able to auto-scale according to the load. It runs a batch system based on [HTCondor](http://research.cs.wisc.edu/htcondor/). In its basic configuration, it's composed by a master and a (configurable) fixed number of workers. When the number of queued jobs exceeds the workers' capacity, new workers are istantiated automatically on the Cloud and undeployed whenever idle. This functionality is provided by a custom daemon, running on the master machine, called [elastiq](https://github.com/dberzano/elastiq).
 
-Each virtual farm runs in a [sandboxed environment](http://iopscience.iop.org/article/10.1088/1742-6596/513/3/032100/meta;jsessionid=FA5DBFD49C4999A4641C5F6809B13D43.c2.iopscience.cld.iop.org) within the Cloud. This means that each cluster has its own isolated virtual network and an associated VRouter acting as gateway and providing DHCP and DNS functionalities. One machine of the cluster, normally the master, can be assigned a public IP. This is called the elastic IP and corresponds to the VRouter public address. Once a virtual machine is assigned the elastic IP, a port forwarding rule is enabled on the VRouter for port 22. More ports can be forwarded on request.
+Each virtual farm runs in a [sandboxed environment](http://iopscience.iop.org/article/10.1088/1742-6596/513/3/032100/meta;jsessionid=FA5DBFD49C4999A4641C5F6809B13D43.c2.iopscience.cld.iop.org) within the Cloud. This means that each cluster has its own isolated virtual network and an associated virtual router (VRouter) acting as gateway and providing DHCP and DNS functionalities. One machine of the cluster, normally the master, can be assigned a public IP. This is called the _elastic IP_ and corresponds to the VRouter public address. Once a virtual machine is assigned the elastic IP, a port forwarding rule is enabled on the VRouter for port 22. The rule redirects ssh connections from the VRouter to the cluster's head-node. More ports can be forwarded on request.
 
 ###The CernVM ecosystem
 
 The Operating System of the SuperFarm virtual instances is [CernVM 3](http://cernvm.cern.ch/portal/release_3.6.2): it is based on Scientific Linux 6 combined with a custom, virtualization-friendly Linux kernel. It is distributed as a read-only lightweight image (~20MB) containing a Linux kernel and the [CernVM-FS](http://cernvm.cern.ch/portal/filesystem) client. The rest of the operating system is downloaded and cached on demand by CernVM-FS. The CernVM-FS filesystem also provides the LHC experiments' software and dependencies (i.e. ROOT, compilers) and many other useful packages. 
-The SuperFarm virtual cluster is configured through the CernVM-Online web appliance. 
+The SuperFarm virtual cluster is configured through the [CernVM-Online](https://cernvm-online.cern.ch/user/login) (registration required) web appliance. 
 
 Start [here](https://cernvm.cern.ch/) to navigate the CernVM ecosystem.
 #Accessing the Torino INFN Cloud
@@ -33,7 +33,7 @@ In order to set-up the proper environment, use the `cloud-enter` command (requir
     cloud@infnto user: sfarm
     sfarm@one-access.to.infn.it [~] > 
 
-Now you are able to query the INFN Torino Cloud through its Amazon EC2 Query API compatible interface using the [Euca2ools](http://www8.hp.com/us/en/cloud/helion-eucalyptus-downloads.html). 
+Now you are able to query the INFN Torino Cloud through its [Amazon EC2](https://aws.amazon.com/it/ec2/?sc_channel=PS&sc_campaign=acquisition_IT&sc_publisher=google&sc_medium=ec2_b&sc_content=ec2_p&sc_detail=amazon%20ec%202&sc_category=ec2&sc_segment=83394288269&sc_matchtype=p&sc_country=IT&s_kwcid=AL!4422!3!83394288269!p!!g!!amazon%20ec%202&ef_id=V5HvUwAABJzbEDGt:20161107103012:s) Query API compatible interface using the [Euca2ools](http://www8.hp.com/us/en/cloud/helion-eucalyptus-downloads.html). 
 
 More information on how to operate the Cloud through its EC2 interface can be found in [this Wiki page](http://personalpages.to.infn.it/~berzano/cloud/user_guide.html#creating-and-deleting-vms). 
 
@@ -47,15 +47,15 @@ The private key can be found in the `/users/sfarm/.ssh` directory on the front-e
 The commands that you will most often use are:
 
     euca-run-instances        (to instantiate the SuperFarm)
-    euca-describe-instances   (to check the virtual machines allocated the newly created cluster)
+    euca-describe-instances   (to check the virtual machines allocated for the newly created cluster)
     euca-associate-volume     (to attach the home and data directories to the farm head-node)
     euca-describe-volumes     (to list the available volumes)
 
 Also have a look at the official [OpenNebula clients](http://docs.opennebula.org/4.8/user/references/cli.html), which provide some additional functionality that can not be handled through the EC2 interface (i.e. to check the hypervisors status).
 
 ##From the web UI
-The same functionalities provided by the Cloud clients are also implemented in the OpenNebula Graphical User Interface called _Sunstone_.
-In particular Sunstone provides a more user friendly way to manage the block volumes.
+The same functionalities provided by the OpenNebula clients are also implemented in the Graphical User Interface called _Sunstone_.
+In particular, Sunstone provides a more user friendly way to manage the block volumes.
 
 You can access the OpenNebula GUI with your Cloud login password at this address:
 
@@ -92,7 +92,7 @@ Enable the ALICE repository. The proxy server must be set to the INFN Torino Squ
 [[https://github.com/svallero/superfarm/blob/master/.images/cvmfs.png]]
 
 ### Users section
-The root user login is allowed only via RSA key. Optionally, one can specify a _backdoor_ privileged user, for emergency login with password. 
+The _root_ user login is allowed only via RSA key. Optionally, one can specify a _backdoor_ privileged user, for emergency login with password. 
 
 [[https://github.com/svallero/superfarm/blob/master/.images/users.png]]
 
@@ -102,10 +102,10 @@ This section steers the configuration of the CernVM operating system.
 [[https://github.com/svallero/superfarm/blob/master/.images/cernvm.png]]
 
 ### Root SSH Key section
-Specify the public key used to connect to the virtual machine as the root user. The private counterpart of this key can be found on one-access.to.infn.it as explained earlier. Alternatively you can create your own key-pair. This step is not necessary, since you will associate the key-pair to the head-node also in the cluster definition.
+Specify the public key used to connect to the virtual machine as the _root_ user. The private counterpart of this key can be found on _one-access.to.infn.it_ as explained earlier. Alternatively, you can create your own key-pair. Note that this step is not necessary, since you will associate the key-pair to the head-node also in the cluster definition.
 
 ### Startup script section 
-This is a crucial section since here you can specify the custom configuration for the head-node, it will be executed at boot time. An example of [the script](https://github.com/svallero/superfarm/blob/master/admin/startup_script_example.sh) can be found in this repository. Comments that start with _#Change_ give you a hint of things you might want to configure.
+This is a crucial section since here you can specify the custom configuration for the head-node, it will be executed at boot time. An example of [the script](https://github.com/svallero/superfarm/blob/master/admin/head_startup_script_example.sh) can be found in this repository. Comments that start with _#Change_ give you a hint of things you might want to configure.
 
 The script executes the following steps:
 * set-up the NIS server to sync users between head node and workers
@@ -130,7 +130,7 @@ Finally click the _Create context_ button.
 
 ## Worker-node context 
 ### General section
-As for the head-node template, remember to specify a _secret key_ to protect your template definition, especially if you intend to publish it on the Marketplace, since it may contain sensitive data (i.e. passwords).
+As for the head-node template, remember to specify a _secret key_ to protect your template definition, especially if you intend to publish it on the Marketplace.
 
 ### CernVM-FS (CVMFS) section
 Same as for the head-node.
@@ -152,7 +152,7 @@ The [start-up script](https://github.com/svallero/superfarm/blob/master/admin/no
 * restart the HTCondor service
 
 ### Condor Batch configuration
-Remember to specify the same _Shared secret_ that you configured for the head-node. The _Master hostname_ variable should be set to _%ipv4%_ as in the snapshot below, in order to point to the correct head-node. The hostname will be automatically set to the head-node IP address during the cluster deployment.
+Remember to specify the same _Shared secret_ that you configured for the head-node. The _Master hostname_ variable should be set to _%ipv4%_ as in the snapshot below. The hostname will be automatically set to the head-node IP address during the cluster deployment.
 
 [[https://github.com/svallero/superfarm/blob/master/.images/condor_node.png]]
 
@@ -172,7 +172,7 @@ Set-up the Cloud endpoint and the credentials for the user _sfarm_. The _Secret 
 
     echo $EC2_SECRET_KEY
 
-(after having set the cloud environment on one-access.to.infn.it).
+(after having set the Cloud environment on _one-access.to.infn.it_).
 
 [[https://github.com/svallero/superfarm/blob/master/.images/cluster_credentials.png]]
 
@@ -181,7 +181,7 @@ In this section you specify the base image for all the cluster instances and the
 
     euca-describe-keypairs
 
-The public key will be shipped by OpenNebula to the virtual machines, you should use the private counterpart lo login as _root_ user.
+The public key will be shipped by OpenNebula to the virtual machines, you should use the private counterpart to login as _root_ user.
 
 [[https://github.com/svallero/superfarm/blob/master/.images/cluster_vms.png]]
 
@@ -240,7 +240,7 @@ Click the _Deploy_ button on the right hand side of the cluster definition.
 
 [[https://github.com/svallero/superfarm/blob/master/.images/cluster_deploy.png]]
  
-Copy the deploy string and paste it on one-access.to.infn.it, after having set-up the Cloud environment with the _cloud-enter_ script.
+Copy the deploy string and paste it on _one-access.to.infn.it_, after having set the Cloud environment with the _cloud-enter_ script.
 
 [[https://github.com/svallero/superfarm/blob/master/.images/cluster_deploy_string.png]]
 
@@ -261,7 +261,7 @@ Finally, associate the elastic public IP to the head node:
 
 and connect to it using the private key:
 
-    ssh -i ~/.ssh/sfarm.pem cloud-gw-215.to.infn.it
+    ssh -i ~/.ssh/sfarm.pem root@cloud-gw-215.to.infn.it
 
 Before enabling the user login (by removing the `/etc/nologin` file), the persistent data-volumes should be attached to the head-node instance, mounted and NFS exported. See the next section for instructions. 
 
@@ -269,7 +269,8 @@ Before enabling the user login (by removing the `/etc/nologin` file), the persis
 In order to attach the persistent data-volumes, we suggest to proceed from the Sunstone GUI. Click on the head-node entry and then select the _Storage_ tab. Click the _Attach disk_ button and select the desired volume. The two volumes to be attached are:
 * sfarm-Home (id. 784)
 * teoQCD-data (id. 799)
-Please attach them in this order to preserve the correct device  mapping to `/dev/vdd` and `/dev/vde` respectively.
+
+Please attach them in this order, to preserve the correct device  mapping to `/dev/vdd` and `/dev/vde` respectively.
 
 [[https://github.com/svallero/superfarm/blob/master/.images/storage.png]]
 
@@ -282,21 +283,32 @@ Before removing the _nologin_ file, please check:
 * that the volumes are imported by the nodes (you can ssh to the nodes private address using the sfarm.pem key from the head-node)
 * that the users are imported by the nodes using NIS
 * that elastiq is running without errors: `service elastiq log`
-* that nodes joined the HTCondor pool: `condor_status`  
+* that the nodes joined the HTCondor pool: `condor_status`  
  
 #Manage users
+### Create a new user
 To add a new user at runtime, follow the procedure of the start-up script:
 
     useradd -m -u <uid> -g <group> -p <default_password_encrypted> <username>
 
-(remember to add a line in the start-up script on CernVM-online). 
+or skip the -p option and enter the default password when prompted.
+This will also create the user's directory on the persistent volume. 
+
 The change should be updated in NIS, in order to propagate it to all the workers:
 
     cd /var/yp
     make
     
+Update the HTCondor quotas, by adding the new user to the list of REAL_USERS in the file `/etc/condor/config.d/60vafquotas`. Then reload the service: 
 
-To change a user password use:
+    service condor reload
+
+Finally, update the head-node start-up script by adding the line to add the new user and by modifying the HTCondor configuration file. It is important to create a new user at runtime and then deploy a new farm, if necessary. In this way the user's home directory is created on the persistent disk. On the contrary, if a new user is configured on CernVM Online only when deploying a new farm, the home will non be created on the persistent volume (which is not mounted yet at boot time) and you will need to add the user's home directory with proper permissions in a second moment.  
+
+Then ask the [Cloud administrators](mailto:svallero@to.infn.it,bagnasco@to.infn.it) to add the user to the INFN Torino Cloud users mailing-list: utenticloud@lists.to.infn.it. 
+ 
+### Change a user's password
+To change a user's password use:
 
     yppasswd <username>
 
