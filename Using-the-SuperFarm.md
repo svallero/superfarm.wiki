@@ -46,7 +46,24 @@ On the SuperFarm you have the possibility to select exactly the same packages av
 
 # Submitting HTCondor jobs
 
-A detailed documentation of the HTCondor batch system can be found [here](https://research.cs.wisc.edu/htcondor/). We suggest to start from the [Quick Start Guide](https://research.cs.wisc.edu/htcondor/manual/quickstart.html).
+A detailed documentation of the HTCondor batch system can be found [here](https://research.cs.wisc.edu/htcondor/).
+
+We suggest to start from the [Quick Start Guide](https://research.cs.wisc.edu/htcondor/manual/quickstart.html). In addition to this example, we suggest two additional features that might be useful in your submit file:
+
+* in order to propagate the environment on the head-node to all execute nodes, use:
+
+    getenv = True
+
+* besides the macro $(Process), explained in the _Quick Start Guide_, you can also use:
+
+    $(Cluster)
+
+For instance, if you submit a queue of 100 jobs, and this is the second time you submit a job in the pool, your job numbering will be:
+    2.0
+    ...
+    2.99
+
+where the numbers form 0 to 99 are the $(Process) and 2 is $Cluster. This might be helpful to better organise the output files in sub-directories.
 
 To check the status of the available workers, use the command `condor_status`. Below an example output:
 
@@ -68,24 +85,6 @@ slot6@172-16-215-3 LINUX      X86_64 Unclaimed Idle      0.000 2506 28+22:28:26
 ```
 
 This is the normal configuration when no jobs are in the queue. The 6 nodes are deployed on a single virtual machine counting 6 CPUs. Each node leverages one CPU. When jobs are queued, new virtual machines are instantiated automatically, after a typical delay of some minute, and you will see new workers joining the pool in bunches of 6. When workers are idle for more than one hour, the virtual machines are undeployed automatically and the pool goes back to the configuration above, with 6 workers always available immediately. By default the maximum number of workers that can be istantiated is 90. A normal user can run up to 24 concurrent jobs. These quotas can be increased if needed for short periods of time. Contact the [SuperFarm administrators](mailto:svallero@to.infn.it,bagnasco@to.infn.it,sitta@to.infn.it) for this. 
-
-In order to check the status of the job queue, use the command:
-
-    condor_q
-
-In [this example](XXX) we provide a submit file with some potentially useful additional features: 
-
-* propagate the runtime environment of the head-node to the execute nodes
-* use the $(Cluster) macro to...
-* ... 
-
-You can clone it directly to your working directory to get started with your real job submission:
-
-    git clone XXX
-
-
-
-
 
 # Contacts
 
