@@ -52,20 +52,26 @@ We suggest to start from the [Quick Start Guide](https://research.cs.wisc.edu/ht
 
 * in order to propagate the environment on the head-node to all execute nodes, use:
 
-    getenv = True
+```
+getenv = True
+````
 
 * besides the macro $(Process), explained in the _Quick Start Guide_, you can also use:
 
-    $(Cluster)
-
+```
+$(Cluster)
+````
 For instance, if you submit a queue of 100 jobs, and this is the second time you submit a job in the pool, your job numbering will be:
-    2.0
-    ...
-    2.99
 
-where the numbers form 0 to 99 are the $(Process) and 2 is $Cluster. This might be helpful to better organise the output files in sub-directories.
+```
+2.0
+...
+2.99
+````
 
-To check the status of the available workers, use the command `condor_status`. Below an example output:
+where the numbers form 0 to 99 are the $(Process) and 2 is $(Cluster). This might be helpful to better organise the output files in sub-directories.
+
+In order to check the status of the available workers, use the command `condor_status`. Below an example output:
 
 ```
 [root@node-036 ~]# condor_status
