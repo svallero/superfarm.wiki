@@ -24,7 +24,7 @@ Do not hesitate to contact the [SuperFarm administrators](mailto:svallero@to.inf
 
 The _home_ directory is shared among all the cluster virtual machines using NFS. It counts only 100GB to be partitioned among all users (no quotas are enforced for the time being). Therefore, do not use it to massively store output data or install custom libraries. If you have particular storage requirements, please contact the [SuperFarm administrators](mailto:svallero@to.infn.it,bagnasco@to.infn.it,sitta@to.infn.it) to arrange for a dedicated persistent storage volume. 
 
-We remind you here that the Cloud environment is _ephemeral_ by definition. The _home_ directories and the dedicated storages are persistent, but no back-up is performed. Therefore, it's up to you to take care to back-up your data to some other location if necessary.  
+We remind you here that the Cloud environment is _ephemeral_ by definition. The _home_ directories and the dedicated storages are persistent, but no back-up is performed. Therefore, it's up to you to take care of the back-up of important data to some other location, if necessary.  
 
 # Set-up the ALICE environment
 In order to set-up the proper runtime environment to run the ALICE software, use the `alice-login` script:
@@ -48,9 +48,9 @@ On the SuperFarm you have the possibility to select exactly the same packages av
 
 A detailed documentation of the HTCondor batch system can be found [here](https://research.cs.wisc.edu/htcondor/).
 
-We suggest to start from the [Quick Start Guide](https://research.cs.wisc.edu/htcondor/manual/quickstart.html). In addition to this example, we suggest two additional features that might be useful in your submit file:
+We suggest to start from the [Quick Start Guide](https://research.cs.wisc.edu/htcondor/manual/quickstart.html). In addition to this example, we suggest two other features that might be useful in your submit file:
 
-* in order to propagate the environment on the head-node to all execute nodes, use:
+* in order to propagate the environment on the head-node to all the execute nodes, use:
 
 ```
 getenv = True
