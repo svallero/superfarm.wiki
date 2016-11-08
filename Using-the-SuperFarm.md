@@ -93,5 +93,6 @@ slot6@172-16-215-3 LINUX      X86_64 Unclaimed Idle      0.000 2506 28+22:28:26
 This is the normal configuration when no jobs are in the queue. The 6 nodes are deployed on a single virtual machine counting 6 CPUs. Each node leverages one CPU. When jobs are queued, new virtual machines are instantiated automatically, after a typical delay of some minute, and you will see new workers joining the pool in bunches of 6. When workers are idle for more than one hour, the virtual machines are undeployed automatically and the pool goes back to the configuration above, with 6 workers always available immediately. By default the maximum number of workers that can be istantiated is 90. A normal user can run up to 24 concurrent jobs. These quotas can be increased if needed for short periods of time. Contact the [SuperFarm administrators](mailto:svallero@to.infn.it,bagnasco@to.infn.it,sitta@to.infn.it) for this. 
 
 # Contacts
+[SuperFarm administrators](mailto:svallero@to.infn.it,bagnasco@to.infn.it,sitta@to.infn.it)
 
-TODO: anche mailing list x status cloud.
+Also ask to be added to the list: utenticloud@lists.to.infn.it to receive notifications about the Cloud status (i.e. upgrades, downtimes etc...).
