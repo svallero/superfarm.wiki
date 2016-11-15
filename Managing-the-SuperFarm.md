@@ -262,7 +262,7 @@ To check if the new virtual machines are created you can use the command:
 
     euca-describe-instances
 
-This also shows the instance number in the EC2 format _ami-00000XXX_ that you will need to associate the public IP to the head-node.
+This also shows the instance number in the EC2 format _i-00000XXX_ that you will need to associate the public IP to the head-node.
 
 Alternatively, as we suggest, use the Sunstone GUI. In this way you will be able to check the VM bootstrap from the VNC console. We also suggest to change the name of the head node to a meaningful name, not to confuse it with the workers. This can be done from the GUI, by clicking on the instance entry.
 
@@ -270,7 +270,7 @@ Alternatively, as we suggest, use the Sunstone GUI. In this way you will be able
 
 Finally, associate the elastic public IP to the head node:
 
-    euca-associate-address 193.205.66.215 -i ami-00000XXX
+    euca-associate-address 193.205.66.215 -i i-00000XXX
 
 and connect to it using the private key:
 
